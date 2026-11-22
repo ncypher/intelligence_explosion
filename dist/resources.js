@@ -1,4 +1,4 @@
-// Supplemental links reviewed November 10, 2026. Destinations were found in primary sources; some publishers restrict access.
+// Supplemental links last updated November 22, 2026. Destinations were found in primary sources; some publishers restrict access.
 const DISCOVERY_RESOURCES = {
   "fable-mythos-52-science": {
     "resources": [
@@ -915,9 +915,82 @@ const DISCOVERY_RESOURCES = {
         "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
         "type": "Background",
         "note": "Jaffe and Witten's official problem statement (PDF), not the announced proof."
+      },
+      {
+        "type": "Research",
+        "title": "Read the committee assessment and checks",
+        "url": "https://github.com/yang-mills-group/YM",
+        "note": "The reviewers document the scope, rebuild and independent checks."
+      },
+      {
+        "type": "Code",
+        "title": "Inspect the original Lean submission",
+        "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028",
+        "note": "Public copy of OpenAI’s October 28 submission."
       }
-    ],
-    "coverageNote": "The announced proof is not publicly available; this resource explains the underlying problem."
+    ]
+  },
+  "riemann-lean": {
+    "resources": [
+      {
+        "type": "Research",
+        "title": "Read the independent verification",
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "note": "The reviewers explain how they checked the theorem statement, assumptions and proof."
+      },
+      {
+        "type": "Code",
+        "title": "Inspect the formal proof",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis",
+        "note": "The community repository includes the original submission and independent verification setup."
+      }
+    ]
+  },
+  "alphagenome-2": {
+    "resources": [
+      {
+        "type": "Paper",
+        "title": "Read the AlphaGenome 2 preprint",
+        "url": "https://www.biorxiv.org/content/10.64898/2026.11.11.765857",
+        "note": "Research manuscript linked by the authors."
+      }
+    ]
+  },
+  "satweave-pardig": {
+    "resources": [
+      {
+        "type": "Paper",
+        "title": "How PARDIG estimates rainfall",
+        "url": "https://arxiv.org/abs/2611.13941",
+        "note": "Methods and evaluation of the precipitation estimates."
+      },
+      {
+        "type": "Dataset",
+        "title": "Access the weather datasets",
+        "url": "https://developers.google.com/weathernext",
+        "note": "Documentation for the WeatherNext data products."
+      }
+    ]
+  },
+  "craig-lattice": {
+    "resources": [
+      {
+        "type": "Research",
+        "title": "How Craig and Astra developed the argument",
+        "url": "https://openai.com/index/step-toward-defining-the-standard-model/",
+        "note": "The physicist’s November 15 account explains the collaboration and open questions."
+      }
+    ]
+  },
+  "storm-data-assimilation": {
+    "resources": [
+      {
+        "type": "Research",
+        "title": "Explore the SC26 presentation",
+        "url": "https://sc26.conference-program.com/presentation/?id=gbv102&sess=sess219",
+        "note": "Conference listing with the presentation date and reported scaling results."
+      }
+    ]
   }
 };
 

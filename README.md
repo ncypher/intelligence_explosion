@@ -19,7 +19,7 @@ No build or dependencies required. Serve `dist/` with any static server, for exa
 - Play/Pause and timeline controls directly above the visualization; supporting research cards below the explorer
 - Search, five scientific field filters, and a 2020–2026 timeline with playback
 - Reading view, five-stop guided tour, and random discovery
-- 69 curated entries with primary sources, evidence status, AI contribution and limitations
+- 74 curated entries with primary sources, evidence status, AI contribution and limitations
 - Responsive layout and reduced-motion support
 
 A collapsible “How to read this” note under the explorer explains what the curve can and cannot show. Dates reflect the linked publication or announcement. Network clusters classify topics; proximity does not assert a relationship. Only documented buildsOn links create edges. Collection growth is not a scientific acceleration metric. This is a starter collection, not comprehensive current news coverage.
@@ -32,7 +32,7 @@ A collapsible “How to read this” note under the explorer explains what the c
 
 To add a milestone: append to DISCOVERIES, bump CUTOFF.
 
-Edit `dist/data.js`. Each entry needs a unique `id`, `title`, ISO `date`, `field`, `summary`, `aiRole`, `impact`, `limit`, `status`, `source`, HTTPS `url`, and `buildsOn` (an array of earlier entry ids, empty unless the source documents the dependency; cite it in the summary). Fields: Biology, Mathematics, Materials, Earth & climate, Physics. Update `CUTOFF` at the top of `data.js` at each editorial review; graph bounds, the Last 30 days filter and the hero windows derive from it. The current editorial cutoff is November 10, 2026.
+Edit `dist/data.js`. Each entry needs a unique `id`, `title`, ISO `date`, `field`, `summary`, `aiRole`, `impact`, `limit`, `status`, `source`, HTTPS `url`, and `buildsOn` (an array of earlier entry ids, empty unless the source documents the dependency; cite it in the summary). Fields: Biology, Mathematics, Materials, Earth & climate, Physics. Update `CUTOFF` at the top of `data.js` at each editorial review; graph bounds, the Last 30 days filter and the hero windows derive from it. The current editorial cutoff is November 22, 2026.
 
 Regenerate the share image after data changes: `npm i playwright && node tools/make-og.js` (writes `dist/og.png`, 1200×630).
 
@@ -54,7 +54,7 @@ ERAS is a separate, sorted list of hand-picked context markers with id, year, ti
 
 Every milestone has an **Explore sources & tools** button. Its research desk combines the original source with curated papers, code, datasets, demonstrations, videos and background reading from `dist/resources.js`. Documented upstream/downstream links open the related story’s desk without losing the explorer selection.
 
-The November 10 resource pass adds 107 supplemental link placements across 68 stories. BioBasicsBench has its illustrated primary article and a note that no separate public artifact was found. The Yang–Mills desk labels the Clay problem statement as background; it does not imply the announced proof is available. Some publisher destinations restrict access, and external demos may require sign-in or be temporarily unavailable. Links were located through primary pages and research repositories; this is not an independent reproduction of the science.
+The November 10 resource pass adds 107 supplemental link placements across 68 stories. BioBasicsBench has its illustrated primary article and a note that no separate public artifact was found. The November 22 update adds the public Yang–Mills submission and committee assessment. Some publisher destinations restrict access, and external demos may require sign-in or be temporarily unavailable. Links were located through primary pages and research repositories; this is not an independent reproduction of the science.
 
 Nine stories now have click-loaded YouTube players; the three featured films remain in the screening room. A FutureHouse Vimeo demonstration is linked from Robin’s desk. Additional video labels describe their role; upload dates are omitted where unconfirmed. Code links are not a blanket claim that all models or artifacts have unrestricted open-source licenses.
 

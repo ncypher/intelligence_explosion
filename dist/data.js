@@ -1,6 +1,83 @@
 // Editorial cutoff: the last date the collection was reviewed. Windows and axes are computed from it.
-const CUTOFF = '2026-11-10';
+const CUTOFF = '2026-11-22';
 const DISCOVERIES = [
+{
+  "id": "riemann-lean",
+  "title": "A formally checked proof of the Riemann hypothesis",
+  "date": "2026-11-20",
+  "field": "Mathematics",
+  "summary": "Levent Alpöge released a proof developed with Claude. On November 21 the Lean and Mathlib communities certified that the formal statement matches the Riemann hypothesis and that independent proof checkers accepted the argument.",
+  "aiRole": "Alpöge describes working with Claude to discover the argument and produce the Lean proof.",
+  "impact": "The result constrains how far the distribution of prime numbers can stray from its predicted pattern. Readers can inspect the exact theorem that was checked.",
+  "limit": "The verification covers the formal theorem. A short explanation of the ideas and any Clay prize decision are separate matters.",
+  "status": "Independent formal verification",
+  "source": "Levent Alpöge · author’s announcement",
+  "url": "https://alpo.ge/remark.pdf",
+  "verification": "verified",
+  "buildsOn": []
+},
+{
+  "id": "alphagenome-2",
+  "title": "Predicting how a DNA variant affects different cell types",
+  "date": "2026-11-11",
+  "field": "Biology",
+  "summary": "AlphaGenome 2 extends AlphaGenome from broad tissue averages to specific human cell types. On a benchmark covering 28 immune cell types, DeepMind reports identifying 30% of causal variants, compared with 16% for the earlier model fine-tuned on single-cell data.",
+  "aiRole": "The model uses a cell’s biological context to predict how a variant changes gene activity.",
+  "impact": "A variant whose effect disappears in a tissue average can stand out in the particular cells it affects.",
+  "limit": "These figures measure performance on a specific benchmark. Clinical interpretation still requires evidence for the individual variant.",
+  "status": "Model release and preprint",
+  "source": "Google DeepMind · AlphaGenome 2 announcement",
+  "url": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+  "verification": "provisional",
+  "buildsOn": [
+    "alphagenome"
+  ]
+},
+{
+  "id": "satweave-pardig",
+  "title": "The satellite and rainfall data behind WeatherNext 3 go public",
+  "date": "2026-11-13",
+  "field": "Earth & climate",
+  "summary": "DeepMind released SatWeave, a global mosaic of satellite imagery, and PARDIG, a record of estimated precipitation. WeatherNext 3 had already used the imagery as input and the rainfall estimates for training.",
+  "aiRole": "PARDIG learns to estimate rainfall from satellite observations. SatWeave brings images from multiple geostationary satellites into a common view.",
+  "impact": "Researchers can compare estimates of the same storm across time and investigate rainfall where ground radar coverage is sparse.",
+  "limit": "This date marks the public release of both datasets. Local rainfall estimates carry uncertainty, particularly where observations for comparison are scarce.",
+  "status": "Public data release",
+  "source": "Google DeepMind · SatWeave and PARDIG",
+  "url": "https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/",
+  "verification": "verified",
+  "buildsOn": []
+},
+{
+  "id": "craig-lattice",
+  "title": "A candidate lattice definition of the Standard Model",
+  "date": "2026-10-06",
+  "field": "Physics",
+  "summary": "Nathaniel Craig proposed a way to define the Standard Model on a spacetime grid. In a November 15 account, he described how GPT-6 Astra helped develop the construction in his October preprint.",
+  "aiRole": "Craig supplied the refinement strategy. He credits Astra with finding how to carry fields between grids and developing the convergence argument.",
+  "impact": "A lattice definition would give physicists a route to studying interactions outside the regime where small corrections can be assumed.",
+  "limit": "Reflection positivity at finite lattice spacing remains an open question. Practical simulations require further work.",
+  "status": "Theoretical preprint",
+  "source": "Nathaniel Craig · research preprint",
+  "url": "https://arxiv.org/abs/2610.09093",
+  "verification": "provisional",
+  "buildsOn": []
+},
+{
+  "id": "storm-data-assimilation",
+  "title": "Reconstructing the weather from incomplete observations",
+  "date": "2026-04-17",
+  "field": "Earth & climate",
+  "summary": "The STORM team used Frontier to generate 32,768 plausible Earth-system states in 34 seconds on 4,096 GPUs. The April preprint was presented at SC26 on November 17.",
+  "aiRole": "A generative model combines sparse measurements into many possible states of the atmosphere. The spread between states captures uncertainty.",
+  "impact": "Large ensembles let researchers study which weather conditions remain plausible given the available observations.",
+  "limit": "The timing is for a specific computation and hardware configuration. It does not measure an end-to-end operational weather forecast.",
+  "status": "Research preprint and SC26 presentation",
+  "source": "Xiao Wang and colleagues · STORM preprint",
+  "url": "https://arxiv.org/abs/2604.16590",
+  "verification": "provisional",
+  "buildsOn": []
+},
 {
   "id": "fable-mythos-52-science",
   "title": "Fable 5.2: formal proofs, physics and working hardware",
@@ -1120,16 +1197,16 @@ const DISCOVERIES = [
   },
   {
     "id": "yang-mills-existence",
-    "verification": "claimed",
-    "verifiedNote": "",
-    "title": "A claimed existence proof for Yang–Mills",
+    "verification": "verified",
+    "verifiedNote": "The independent committee rebuilt the October 28 submission and checked its formal statements. Its assessment applies to the pure Yang–Mills construction.",
+    "title": "A formal construction of quantum Yang–Mills theory",
     "date": "2026-10-26",
     "field": "Physics",
-    "summary": "OpenAI claimed a 1,147-page proof that four-dimensional quantum Yang–Mills theory and QCD exist as rigorous quantum field theories, building on Balaban's constructive program. This is the 'existence' half of a Clay Millennium Prize problem; the mass gap remains open. Ethan Sussman and Anthropic's Levent Alpöge had been publicly pursuing the same goal with Claude.",
+    "summary": "OpenAI announced a construction of four-dimensional quantum Yang–Mills theory on October 26. The independent committee subsequently published the Lean submission and its November 10 assessment of the existence result.",
     "aiRole": "Internal models generated the proof (pure Yang–Mills on September 9, QCD on September 18) and a Lean formalization completed October 16.",
-    "impact": "Would put the mathematics behind the Standard Model's strong force on rigorous footing.",
-    "limit": "The proof was withheld pending review by a committee chaired by Nobel laureate David Gross; outside experts could not yet check it.",
-    "status": "Announced · proof not yet public · committee review",
+    "impact": "Researchers can inspect how the construction connects a lattice gauge theory to a continuum quantum field theory.",
+    "limit": "The mass gap and uniqueness of the infinite-volume limit remain open. The assessment covers pure Yang–Mills theory. QCD was outside its scope.",
+    "status": "Public proof and independent committee assessment",
     "source": "OpenAI · research announcement",
     "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities/",
     "buildsOn": []
