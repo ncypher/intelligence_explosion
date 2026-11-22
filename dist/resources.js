@@ -994,7 +994,7 @@ const DISCOVERY_RESOURCES = {
   }
 };
 
-// Videos linked or embedded by the research publishers. Labels describe their context; upload dates are omitted when unconfirmed.
+// Curated videos for the discovery detail panels. Labels describe their context; upload dates are omitted when unconfirmed.
 const RESOURCE_VIDEOS = {
   "alphagenome-atlas": {
     "videoId": "U0aToL5C-bQ",
@@ -1043,5 +1043,50 @@ const RESOURCE_VIDEOS = {
     "type": "Official research film",
     "caption": "Follow the forecasting story behind Hurricane Melissa.",
     "note": "A case-study film; forecast uncertainty and the published evaluation still matter."
+  },
+  "riemann-lean": {
+    "videoId": "GXTC-G_oOtQ",
+    "title": "Has AI Solved Math’s Pinnacle Problem?",
+    "publisher": "World Science Festival · Brian Greene",
+    "date": "2026-11-20",
+    "type": "Announcement coverage",
+    "caption": "In three minutes, Brian Greene introduces the Riemann hypothesis and the proof Levent Alpöge announced with Claude.",
+    "note": "Recorded on announcement day. The research desk links to the independent Lean verification published the next day."
+  },
+  "alphagenome-2": {
+    "videoId": "V8lhUqKqzUc",
+    "title": "AlphaGenome author roundtable",
+    "publisher": "Google DeepMind",
+    "date": "2026-01-28",
+    "type": "Research background",
+    "caption": "Meet the team behind the original AlphaGenome and hear why predicting the effects of DNA variants is difficult.",
+    "note": "This January conversation covers the first AlphaGenome. The November study in the research desk introduces cell-type predictions in AlphaGenome 2."
+  },
+  "satweave-pardig": {
+    "videoId": "LtNrT3JQazo",
+    "title": "A Decade of Global Precipitation",
+    "publisher": "NASA Goddard",
+    "date": "2024-07-31",
+    "type": "Research background",
+    "caption": "See ten events captured by the NASA–JAXA satellite mission that measures rain and snow across the globe.",
+    "note": "An introduction to satellite rainfall measurements. The research desk covers the separate SatWeave and PARDIG release."
+  },
+  "craig-lattice": {
+    "videoId": "d525pIZ06UE",
+    "title": "Physics and Computing Challenges in Lattice QCD",
+    "publisher": "ACAT 2017 · Andreas Kronfeld",
+    "date": "2017-11-05",
+    "type": "Research background",
+    "caption": "Andreas Kronfeld explains the physics and computing challenges of studying the strong force on a lattice.",
+    "note": "This 2017 lecture gives background for Craig’s later proposal to formulate the Standard Model on a lattice."
+  },
+  "storm-data-assimilation": {
+    "videoId": "pyGJLGDqIVc",
+    "title": "The role of data assimilation in DestinE",
+    "publisher": "ECMWF · Žiga Zaplotnik",
+    "date": "2024-07-12",
+    "type": "Research background",
+    "caption": "How do you estimate the state of the atmosphere when you can only observe pieces of it? An ECMWF scientist explains how observations and simulations are combined.",
+    "note": "The example comes from Destination Earth. The STORM paper applies a generative approach to the same estimation problem."
   }
 };
