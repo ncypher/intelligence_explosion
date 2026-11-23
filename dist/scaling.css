@@ -1,0 +1,24 @@
+.scale-jump,.scale-chapters a {display:inline-block;color:var(--gold);text-decoration:underline;text-underline-offset:.25em}
+.scale-jump {margin:1rem 0}
+.scale-story {margin:3rem 0;scroll-margin-top:2rem}
+.scale-story h2,.scale-story h3 {font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;margin:0}
+.scale-story h2 {font-size:clamp(2rem,4vw,3.5rem);margin-bottom:1.5rem}
+.scale-story h3 {font-size:1.65rem;line-height:1.12}
+.scale-chapters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.scale-chapters article {position:relative;border-top:1px solid var(--line);padding:1.25rem 1.5rem 1.25rem 0}
+.scale-chapters article::before {content:'';position:absolute;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.scale-chapters time {display:block;color:var(--gold);font-size:.78rem;letter-spacing:.06em;margin-bottom:.6rem}
+.scale-story p {color:var(--muted);line-height:1.6}
+.scale-lab {margin:1rem 0;padding:clamp(1rem,3vw,2.5rem);display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.scale-lab small {color:var(--muted)}
+.scale-plot svg {display:block;width:100%;height:auto}
+.scale-ticks {display:flex;justify-content:space-between;margin:0 5% 1rem 9%;font-size:.78rem;color:var(--muted)}
+.scale-plot label {display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.scale-plot output {color:var(--gold);font-variant-numeric:tabular-nums}
+.scale-plot input {width:100%;margin:.65rem 0 0;accent-color:var(--gold)}
+@media(max-width:740px){
+  .scale-chapters,.scale-lab {grid-template-columns:1fr}
+  .scale-chapters article {border-top:0;border-left:1px solid var(--line);padding:0 0 1.4rem 1rem}
+  .scale-chapters article::before {left:-4px;top:.3rem}
+  .scale-lab {gap:1rem}
+}

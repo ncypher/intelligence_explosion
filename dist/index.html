@@ -21,6 +21,7 @@
 <meta name="twitter:image:alt" content="A gold step curve of cumulative AI-assisted science milestones, 2020 to 2026, under the question: Is discovery accelerating?">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23091518'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23d5b67c'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="scaling.css">
 </head>
 <body>
 <header><a class="brand" href="#"><span class="brandmark">✳</span> INTELLIGENCE EXPLOSION <span class="edition">AN EXPLORER BY TOM HARWOOD</span></a><button id="about">About the collection ↗</button></header>
@@ -86,6 +87,7 @@
   </div>
 
 </section>
+<a class="scale-jump" href="#scaling-laws">Explore the scaling laws ↓</a>
 <details class="howto" id="howto">
   <summary><span>HOW TO READ THIS</span> What the curve can and cannot tell you</summary>
   <div class="howto-grid">
@@ -96,6 +98,46 @@
     <p><span>04 / FOLLOW THE EVIDENCE</span> Each entry links to a primary source and states its limits. Prediction, laboratory evidence, benchmarks and mathematical verification are different kinds of progress. The collection is curated by hand. Automatic updates are not enabled.</p>
   </div>
 </details>
+<section class="scale-story" id="scaling-laws" aria-labelledby="scale-title">
+  <h2 id="scale-title">What happens when you scale up?</h2>
+  <div class="scale-chapters">
+    <article>
+      <time datetime="2017">2017 · Internal memo</time>
+      <h3>The big blob of compute</h3>
+      <p>Dario Amodei pictured a large pool of computation that takes shape through experience. In his hypothesis, what you ask a system to learn, and what it gets to practice on, help determine what it can do.</p>
+      <a href="https://yangcheng.me/posts/bboc-full-text/">Read the memo transcript ↗</a>
+    </article>
+    <article>
+      <time datetime="2020-01-23">January 2020 · Scaling laws</time>
+      <h3>A pattern you can measure</h3>
+      <p>Kaplan and colleagues measured how well language models predicted unseen text. Across their experiments, training compute and prediction loss followed a power law. Lower loss means the model assigned more probability to the tokens that actually came next.</p>
+      <a href="https://arxiv.org/abs/2001.08361">Read the scaling-laws paper ↗</a>
+    </article>
+    <article>
+      <time datetime="2022-03-29">March 2022 · Chinchilla</time>
+      <h3>How do you spend the budget?</h3>
+      <p>Hoffmann and colleagues held training compute fixed. Chinchilla used a quarter of Gopher’s parameters and roughly four times the training tokens. The smaller model outperformed Gopher on a wide range of tasks.</p>
+      <a href="https://arxiv.org/abs/2203.15556">Read the Chinchilla paper ↗</a>
+    </article>
+  </div>
+  <figure class="scale-lab">
+    <figcaption><h3>Turn up the training compute</h3>
+      <p>Start with a training run whose loss is indexed to 100. Each tenfold increase in compute cuts the remaining loss by about 11% in Kaplan’s 2020 compute-efficient fit.</p>
+      <small>Illustration of equation 1.3 · relative loss = 100 × compute multiplier<sup>−0.050</sup></small>
+    </figcaption>
+    <div class="scale-plot">
+      <svg viewBox="0 0 360 130" role="img" aria-label="Fitted relative loss falls from 100 at baseline to 89 at ten times the compute, 79 at one hundred times, and 71 at one thousand times.">
+        <g stroke="#34484b" fill="none"><path d="M40 18H330 M40 68H330 M40 118H330"/></g>
+        <g fill="#afbfbc" font-size="11" text-anchor="end"><text x="32" y="22">100</text><text x="32" y="72">85</text><text x="32" y="122">70</text></g>
+        <polyline points="40.00,18.00 44.83,19.91 49.67,21.82 54.50,23.71 59.33,25.59 64.17,27.46 69.00,29.32 73.83,31.16 78.67,33.00 83.50,34.83 88.33,36.65 93.17,38.45 98.00,40.25 102.83,42.03 107.67,43.81 112.50,45.57 117.33,47.33 122.17,49.07 127.00,50.81 131.83,52.53 136.67,54.25 141.50,55.95 146.33,57.65 151.17,59.34 156.00,61.01 160.83,62.68 165.67,64.34 170.50,65.98 175.33,67.62 180.17,69.25 185.00,70.87 189.83,72.48 194.67,74.08 199.50,75.67 204.33,77.25 209.17,78.83 214.00,80.39 218.83,81.95 223.67,83.49 228.50,85.03 233.33,86.56 238.17,88.08 243.00,89.59 247.83,91.09 252.67,92.58 257.50,94.07 262.33,95.55 267.17,97.01 272.00,98.47 276.83,99.93 281.67,101.37 286.50,102.80 291.33,104.23 296.17,105.65 301.00,107.06 305.83,108.46 310.67,109.85 315.50,111.24 320.33,112.62 325.17,113.99 330.00,115.35" fill="none" stroke="#d5b67c" stroke-width="3"/>
+        <circle id="scale-point" cx="136.67" cy="54.25" r="6" fill="#e4e9e3" stroke="#0d1c20" stroke-width="2"/>
+      </svg>
+      <div class="scale-ticks" aria-hidden="true"><span>1×</span><span>10×</span><span>100×</span><span>1,000×</span></div>
+      <label for="scale-input">Training compute <output id="scale-result" for="scale-input">10× · relative loss 89.1</output></label>
+      <input type="range" id="scale-input" min="0" max="3" step="0.01" value="1" aria-valuetext="10 times compute, relative loss 89.1">
+    </div>
+  </figure>
+</section>
         <section class="measured" aria-labelledby="measured-title">
           <h2 id="measured-title">Measured elsewhere</h2>
           <p class="measured-framing">This collection is curated. These trends are measured. Read them together.</p>
@@ -147,6 +189,7 @@
 <dialog id="info"><button id="close" aria-label="Close about dialog">×</button><p class="eyebrow">ABOUT THIS COLLECTION</p><h2>Wonder, with receipts.</h2><p>Intelligence Explosion follows selected milestones in AI-assisted science. Dates mark the linked publication or announcement, not necessarily the first experiment.</p><p>Network clusters are subject categories, not claims of causation. “Builds on” links appear only where a source documents the dependency. Points and network nodes have equal weight. Their size does not score importance. Every entry comes with its source description and limits.</p><p>The collection covers <span id="about-span">2020–2026</span> and is not comprehensive. New findings require editorial review before publication. Last editorial review: <span id="review-date"></span>.</p><p>Built for Tom Harwood’s Intelligence Explosion project.</p></dialog>
 <dialog id="cinema" aria-labelledby="cinema-title"><div class="cinema-top"><span class="media-kicker">INTELLIGENCE EXPLOSION / SCREENING ROOM</span><button id="cinema-close" aria-label="Close video">Close ×</button></div><h2 id="cinema-title"></h2><div id="cinema-screen"></div><p id="cinema-caption"></p><a id="cinema-link" target="_blank" rel="noopener noreferrer">Player unavailable? Watch on YouTube ↗</a></dialog>
 <dialog id="research-desk" aria-labelledby="research-title"><div class="research-top"><p class="eyebrow">THE RESEARCH DESK</p><button id="research-close" aria-label="Close research desk">Close ×</button></div><p id="research-meta"></p><h2 id="research-title" tabindex="-1"></h2><p id="research-summary"></p><div id="research-evidence"></div><div id="research-links"></div><section id="research-lineage" aria-label="Documented research connections"></section><p id="research-note"></p><p class="research-checked">Collection updated · November 22, 2026 · External links open in a new tab</p></dialog>
+<script src="scaling.js"></script>
 <script src="resources.js"></script><script src="research.js"></script><script src="media.js"></script><script src="data.js"></script><script src="graph.js"></script><script src="app.js"></script>
 </body>
 </html>
