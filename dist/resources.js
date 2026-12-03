@@ -1,5 +1,51 @@
-// Supplemental links last updated November 22, 2026. Destinations were found in primary sources; some publishers restrict access.
+// Supplemental links last updated December 3, 2026. Destinations were found in primary sources; some publishers restrict access.
 const DISCOVERY_RESOURCES = {
+  "rsna-lung-nodules": {
+    "resources": [
+      {
+        "type": "Research",
+        "title": "Find presentation T3-STCE2-3",
+        "url": "https://cattendee.abstractsonline.com/meeting/21552",
+        "note": "Search the conference program for the presentation by Natally AlArab. On-demand access may require registration."
+      }
+    ]
+  },
+  "axiom-erh": {
+    "resources": [
+      {
+        "type": "Code",
+        "title": "Inspect the Lean proof and its three assumptions",
+        "url": "https://github.com/AxiomMath/erh-totally-real",
+        "note": "Includes the theorem statements, citations and attribution to the earlier proof."
+      }
+    ]
+  },
+  "claude-lattice-papers": {
+    "resources": [
+      {
+        "type": "Background",
+        "title": "Place the release on a math timeline",
+        "url": "https://mathandcobb.org/ai-timeline/",
+        "note": "Mathematician Álvaro Lozano-Robledo tracks the release alongside other recent proof claims."
+      }
+    ]
+  },
+  "axiom-collatz": {
+    "resources": [
+      {
+        "type": "Paper",
+        "title": "Preprint and version history",
+        "url": "https://hexagonmath.org/2610.00249v2",
+        "note": "October revision of the manuscript."
+      },
+      {
+        "type": "Code",
+        "title": "Inspect the Collatz proof",
+        "url": "https://github.com/AxiomMath/CollatzPositiveDensity",
+        "note": "Lean files accompanying the mathematical argument."
+      }
+    ]
+  },
   "fable-mythos-52-science": {
     "resources": [
       {

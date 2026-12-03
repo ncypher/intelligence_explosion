@@ -1,6 +1,68 @@
 // Editorial cutoff: the last date the collection was reviewed. Windows and axes are computed from it.
-const CUTOFF = '2026-11-22';
+const CUTOFF = '2026-12-03';
 const DISCOVERIES = [
+{
+  "id": "rsna-lung-nodules",
+  "title": "A second reader finds missed lung nodules on chest X-rays",
+  "date": "2026-12-01",
+  "field": "Biology",
+  "summary": "In an Ohio randomized trial, an AI second reader flagged 370 discrepancies among 24,751 patients in the AI arm. A specialist confirmed nodules in 121 cases and recommended follow-up for 41 patients.",
+  "aiRole": "Image analysis flagged possible nodules. A language model compared the findings with radiology reports, and a specialist decided which discrepancies warranted follow-up.",
+  "impact": "By the interim cutoff, 20 patients had received additional imaging. It confirmed 16 nodules, including one stage I lung cancer.",
+  "limit": "Presented December 1 and reported December 2. Follow-up was incomplete. The team had yet to report the final comparison with the 24,770 patients in the control arm.",
+  "status": "Randomized trial · interim conference report",
+  "source": "RSNA · report from the study presentation",
+  "url": "https://dailybulletin.rsna.org/en/2026/wed/wed08",
+  "verification": "provisional",
+  "buildsOn": []
+},
+{
+  "id": "axiom-erh",
+  "title": "Extending the Riemann argument to more number systems",
+  "date": "2026-11-29",
+  "field": "Mathematics",
+  "summary": "Axiom Math reports extending the zero-free region to Dedekind zeta functions of totally real and CM fields. These functions encode how primes behave in number systems beyond the rationals.",
+  "aiRole": "The team built on Levent Alpöge’s Claude-assisted proof and published its extension in Lean 4.",
+  "impact": "The extension carries the earlier argument into families of number fields whose primes can split in different ways.",
+  "limit": "The Lean deduction takes three published theorems as assumptions. The repository lists their exact statements so readers can inspect where the formal check begins.",
+  "status": "Preprint and conditional Lean proof",
+  "source": "Axiom Math · preprint",
+  "url": "https://github.com/AxiomMath/erh-preprint",
+  "verification": "provisional",
+  "buildsOn": [
+    "riemann-lean"
+  ]
+},
+{
+  "id": "claude-lattice-papers",
+  "title": "Claude finds four results about lattices",
+  "date": "2026-11-30",
+  "field": "Mathematics",
+  "summary": "Anthropic released four papers on lattices, the regular arrangements of points behind several problems in cryptography. One paper describes a theoretical quantum speedup for certain structured lattices.",
+  "aiRole": "Anthropic credits an internal Claude model with discovering the results and AI models with writing the Lean formalizations.",
+  "impact": "The papers sharpen the mathematical relationships among problems used to study encryption. The team published formal statements alongside the papers.",
+  "limit": "The speedup applies under specific mathematical conditions. The release reports a theoretical result without a practical demonstration against deployed encryption.",
+  "status": "Four-paper release with Lean artifacts",
+  "source": "Anthropic · papers and formalization",
+  "url": "https://github.com/anthropics/formal-math/blob/main/lattices/README.md",
+  "verification": "provisional",
+  "buildsOn": []
+},
+{
+  "id": "axiom-collatz",
+  "title": "A stronger guarantee for numbers that reach 1",
+  "date": "2026-10-14",
+  "field": "Mathematics",
+  "summary": "Start with an odd number, triple it and add one. Halve each even number you encounter. Axiom Math sharpened a bound on the share of odd starting numbers guaranteed to reach 1 within a specified number of steps.",
+  "aiRole": "Axiom credits its mathematicians and AxiomProver with developing the stronger estimates and formalizing them in Lean.",
+  "impact": "The argument makes both the guaranteed share and the threshold where it applies more explicit. Axiom’s December 2 walkthrough illustrates why removing layers from an exponent tower matters.",
+  "limit": "The conjecture that every positive integer reaches 1 remains open. October 14 marks the first preprint. The December walkthrough prompted this addition.",
+  "status": "Preprint with Lean artifacts · December explainer",
+  "source": "Axiom Math · illustrated account",
+  "url": "https://axiommath.ai/research/collatz-the-long-way-home/",
+  "verification": "provisional",
+  "buildsOn": []
+},
 {
   "id": "riemann-lean",
   "title": "A formally checked proof of the Riemann hypothesis",

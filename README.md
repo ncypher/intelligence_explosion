@@ -19,7 +19,7 @@ No build or dependencies required. Serve `dist/` with any static server, for exa
 - Play/Pause and timeline controls directly above the visualization; supporting research cards below the explorer
 - Search, five scientific field filters, and a 2020–2026 timeline with playback
 - Reading view, five-stop guided tour, and random discovery
-- 74 curated entries with primary sources, evidence status, AI contribution and limitations
+- 78 curated entries with primary sources, evidence status, AI contribution and limitations
 - Responsive layout and reduced-motion support
 
 A collapsible “How to read this” note under the explorer explains what the curve can and cannot show. Dates reflect the linked publication or announcement. Network clusters classify topics; proximity does not assert a relationship. Only documented buildsOn links create edges. Collection growth is not a scientific acceleration metric. This is a starter collection, not comprehensive current news coverage.
@@ -32,13 +32,21 @@ A collapsible “How to read this” note under the explorer explains what the c
 
 To add a milestone: append to DISCOVERIES, bump CUTOFF.
 
-Edit `dist/data.js`. Each entry needs a unique `id`, `title`, ISO `date`, `field`, `summary`, `aiRole`, `impact`, `limit`, `status`, `source`, HTTPS `url`, and `buildsOn` (an array of earlier entry ids, empty unless the source documents the dependency; cite it in the summary). Fields: Biology, Mathematics, Materials, Earth & climate, Physics. Update `CUTOFF` at the top of `data.js` at each editorial review; graph bounds, the Last 30 days filter and the hero windows derive from it. The current editorial cutoff is November 22, 2026.
+Edit `dist/data.js`. Each entry needs a unique `id`, `title`, ISO `date`, `field`, `summary`, `aiRole`, `impact`, `limit`, `status`, `source`, HTTPS `url`, and `buildsOn` (an array of earlier entry ids, empty unless the source documents the dependency; cite it in the summary). Fields: Biology, Mathematics, Materials, Earth & climate, Physics. Update `CUTOFF` at the top of `data.js` at each editorial review; graph bounds, the Last 30 days filter and the hero windows derive from it. The current editorial cutoff is December 3, 2026.
 
 Regenerate the share image after data changes: `npm i playwright && node tools/make-og.js` (writes `dist/og.png`, 1200×630).
 
 ## Hosting
 
 The app is static and portable. For GitHub Pages, select GitHub Actions as the Pages publishing source and deploy `dist/`, or publish this directory through another static host. The supplied source does not configure GitHub Pages automatically.
+
+## Run the next news crawl
+
+1. Read CUTOFF and the last content commit. Search from the following day through the review date. For example, the December 3 pass covered November 23–December 3, Eastern time.
+2. Search math preprints, lab releases and Lean repositories, then medical journals, trial registries and conference programs. Sweep physics, materials and climate separately. Use news coverage to locate the original paper or presentation.
+3. Check the earliest public date, later revisions and the researchers’ description of the AI contribution. For math, record the exact theorem, assumptions and independent checks. For medicine, record the population, comparator, endpoint and follow-up.
+4. Match titles, identifiers and URLs against existing entries. Add an update to an existing research desk when it is the same result. Date a newly discovered older paper to its original release and explain what brought it back into the news.
+5. Add primary and supplemental links, update the cutoff, run both checks in tools, regenerate the share image and confirm the Pages deployment before sharing.
 
 ## Updates roadmap
 
