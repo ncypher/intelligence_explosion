@@ -1,0 +1,29 @@
+.outcomes {margin:3rem 0;scroll-margin-top:1rem}
+.outcomes h2,.outcomes h3 {font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;margin:0}
+.outcomes h2 {font-size:clamp(2.3rem,4vw,3.5rem);margin-bottom:1rem}
+.outcomes h3 {font-size:clamp(1.8rem,3vw,2.6rem)}
+.outcome-pair {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.outcome {--tone:#eab09d;background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--tone);padding:clamp(1rem,2.8vw,2.5rem);border-radius:6px}
+.outcome.benefit {--tone:#9ccdb6}
+.outcome p {line-height:1.55;color:var(--muted)}
+.outcome a,.outcome small,.outcome-play {color:var(--tone)}
+.outcome a {text-decoration:underline;text-underline-offset:.2em}
+.outcome ol {list-style:none;padding:0}
+.incident-rail li {border-left:2px solid var(--line);padding:.3rem 0 1.25rem 1rem;position:relative}
+.incident-rail li::before {content:'';position:absolute;left:-5px;top:.45rem;width:8px;height:8px;border-radius:50%;background:var(--tone)}
+.incident-rail small,.incident-rail strong {display:block}
+.incident-rail strong {margin-top:.3rem}
+.incident-rail p {margin:.35rem 0}
+.incident-rail li.current {border-color:var(--tone)}
+.incident-rail li.current::before {box-shadow:0 0 0 4px #eab09d33}
+.patient-flow li {padding:.5rem 0 1rem;position:relative}
+.patient-flow strong {color:var(--tone);font-size:1.3rem}
+.patient-flow li::after {content:'';display:block;width:var(--share);height:5px;border-radius:3px;background:var(--tone);margin-top:.35rem}
+.patient-flow li.current {outline:1px solid var(--line);outline-offset:3px;border-radius:3px}
+@media(prefers-reduced-motion:no-preference){
+  .incident-rail li.current::before {animation:signal-pulse 1.5s ease-out}
+  .patient-flow li.current::after {transform-origin:left;animation:fill-flow .7s ease-out}
+  @keyframes signal-pulse {from{box-shadow:0 0 0 0 #eab09d88}to{box-shadow:0 0 0 9px transparent}}
+  @keyframes fill-flow {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media(max-width:760px){.outcome-pair{grid-template-columns:1fr}}

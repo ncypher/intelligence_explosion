@@ -22,6 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23091518'/%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle' fill='%23d5b67c'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="scaling.css">
+<link rel="stylesheet" href="outcomes.css">
 </head>
 <body>
 <header><a class="brand" href="#"><span class="brandmark">✳</span> INTELLIGENCE EXPLOSION <span class="edition">AN EXPLORER BY TOM HARWOOD</span></a><button id="about">About the collection ↗</button></header>
@@ -41,7 +42,7 @@
   </div>
 </section>
 <section class="screening-room" aria-labelledby="screening-title">
-  <div class="screening-heading"><div><p class="eyebrow">THE SCREENING ROOM</p><h2 id="screening-title">Science you can see.</h2></div><p>Meet the researchers. Watch the ideas take shape.<br><a href="#explorer">Or go straight to the discoveries ↓</a></p></div>
+  <div class="screening-heading"><div><p class="eyebrow">THE SCREENING ROOM</p><h2 id="screening-title">Science you can see.</h2></div><p>Meet the researchers. Watch the ideas take shape.<br><a href="#explorer">Explore discoveries ↓</a> · <a href="#outcomes">Follow real-world outcomes ↓</a></p></div>
   <div id="screening-cards"></div>
   <p id="resource-coverage" class="resource-coverage"></p><p class="screening-note">Films &amp; conversations accompany the research. Each milestone keeps its own sources and limits. YouTube players load on click.</p>
 </section>
@@ -98,6 +99,36 @@
     <p><span>04 / FOLLOW THE EVIDENCE</span> Each entry links to a primary source and states its limits. Prediction, laboratory evidence, benchmarks and mathematical verification are different kinds of progress. The collection is curated by hand. Automatic updates are not enabled.</p>
   </div>
 </details>
+<section id="outcomes" class="outcomes" aria-labelledby="outcomes-title">
+  <p class="eyebrow">AI IN THE WORLD</p>
+  <h2 id="outcomes-title">What happened next?</h2>
+  <div class="outcome-pair">
+    <article class="outcome harm">
+      <h3>If it bleeds, it leads</h3>
+      <p>Three incidents where investigators identified the role AI played. Dates mark the incident or its detection. This selection shows individual cases and cannot establish how often they occur.</p>
+      <button class="outcome-play" type="button" hidden>▶ Play incidents</button>
+      <ol class="incident-rail">
+        <li><small>JAN 2024 · HONG KONG</small><strong>A familiar face on a fabricated call</strong><p>Police documented a prerecorded deepfake meeting impersonating company staff. An employee authorized transfers totaling about HK$200 million.</p><a href="https://www.legco.gov.hk/yr2024/english/counmtg/hansard/cm20240626-translate-e.pdf#page=234">Government’s account ↗</a></li>
+        <li><small>JAN 2024 · NEW HAMPSHIRE</small><strong>A cloned voice told voters to stay home</strong><p>Robocalls imitated President Biden ahead of the primary. The FCC imposed a $6 million fine in September. Its order documents the calls and penalty. Their effect on turnout is unknown.</p><a href="https://docs.fcc.gov/public/attachments/FCC-24-104A1.pdf">Read the FCC order ↗</a></li>
+        <li><small>SEP 2025 · CYBER ESPIONAGE</small><strong>An AI-assisted campaign reached real targets</strong><p>Anthropic reports that attackers used Claude Code against roughly 30 organizations and succeeded in a small number of cases. The company detected the activity, disabled accounts and notified affected parties.</p><a href="https://www.anthropic.com/news/disrupting-AI-espionage">Provider’s incident report ↗</a></li>
+      </ol>
+    </article>
+    <article class="outcome benefit">
+      <h3>From a flag to a finding</h3>
+      <p>What happened after AI spotted something on an X-ray? Follow the patients in the AI arm of an Ohio lung-nodule trial, from the first discrepancy to a confirmed finding.</p>
+      <button class="outcome-play" type="button" hidden>▶ Follow the evidence</button>
+      <ol class="patient-flow" aria-label="Patient follow-up, bars relative to 370 flagged cases">
+        <li style="--share:100%"><strong>370</strong> additional X-rays flagged by AI</li>
+        <li style="--share:32.70%"><strong>121</strong> cases with nodules confirmed by a specialist</li>
+        <li style="--share:11.08%"><strong>41</strong> patients identified for follow-up</li>
+        <li style="--share:5.41%"><strong>20</strong> patients had further imaging by the cutoff</li>
+        <li style="--share:4.32%"><strong>16</strong> nodules confirmed on further imaging</li>
+      </ol>
+      <p><b>One was a stage I lung cancer.</b> These are interim findings presented December 1, 2026. Follow-up continued, and the trial’s final comparison between groups was still pending.</p>
+      <a href="https://dailybulletin.rsna.org/en/2026/wed/wed08">Read the RSNA trial report ↗</a>
+    </article>
+  </div>
+</section>
 <section class="scale-story" id="scaling-laws" aria-labelledby="scale-title">
   <h2 id="scale-title">What happens when you scale up?</h2>
   <div class="scale-chapters">
@@ -189,6 +220,7 @@
 <dialog id="info"><button id="close" aria-label="Close about dialog">×</button><p class="eyebrow">ABOUT THIS COLLECTION</p><h2>Wonder, with receipts.</h2><p>Intelligence Explosion follows selected milestones in AI-assisted science. Dates mark the linked publication or announcement, not necessarily the first experiment.</p><p>Network clusters are subject categories, not claims of causation. “Builds on” links appear only where a source documents the dependency. Points and network nodes have equal weight. Their size does not score importance. Every entry comes with its source description and limits.</p><p>The collection covers <span id="about-span">2020–2026</span> and is not comprehensive. New findings require editorial review before publication. Last editorial review: <span id="review-date"></span>.</p><p>Built for Tom Harwood’s Intelligence Explosion project.</p></dialog>
 <dialog id="cinema" aria-labelledby="cinema-title"><div class="cinema-top"><span class="media-kicker">INTELLIGENCE EXPLOSION / SCREENING ROOM</span><button id="cinema-close" aria-label="Close video">Close ×</button></div><h2 id="cinema-title"></h2><div id="cinema-screen"></div><p id="cinema-caption"></p><a id="cinema-link" target="_blank" rel="noopener noreferrer">Player unavailable? Watch on YouTube ↗</a></dialog>
 <dialog id="research-desk" aria-labelledby="research-title"><div class="research-top"><p class="eyebrow">THE RESEARCH DESK</p><button id="research-close" aria-label="Close research desk">Close ×</button></div><p id="research-meta"></p><h2 id="research-title" tabindex="-1"></h2><p id="research-summary"></p><div id="research-evidence"></div><div id="research-links"></div><section id="research-lineage" aria-label="Documented research connections"></section><p id="research-note"></p><p class="research-checked">Collection updated · November 22, 2026 · External links open in a new tab</p></dialog>
+<script src="outcomes.js"></script>
 <script src="scaling.js"></script>
 <script src="resources.js"></script><script src="research.js"></script><script src="media.js"></script><script src="data.js"></script><script src="graph.js"></script><script src="app.js"></script>
 </body>
