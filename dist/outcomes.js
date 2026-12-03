@@ -1,4 +1,5 @@
 (() => {
+  // Only one sequence plays at a time so readers can follow its evidence.
   let pauseActive = () => {};
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.outcome').forEach(panel => {
