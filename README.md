@@ -64,6 +64,6 @@ Every milestone has an **Explore sources & tools** button. Its research desk com
 
 The November 10 resource pass adds 107 supplemental link placements across 68 stories. BioBasicsBench has its illustrated primary article and a note that no separate public artifact was found. The November 22 update adds the public Yang–Mills submission and committee assessment. Some publisher destinations restrict access, and external demos may require sign-in or be temporarily unavailable. Links were located through primary pages and research repositories; this is not an independent reproduction of the science.
 
-Fourteen stories now have click-loaded YouTube players; the three featured films remain in the screening room. A FutureHouse Vimeo demonstration is linked from Robin’s desk. Additional video labels describe their role; upload dates are omitted where unconfirmed. Code links are not a blanket claim that all models or artifacts have unrestricted open-source licenses.
+Eighteen stories have click-loaded YouTube players. The screening room features Collatz, lung nodule imaging and the lattice papers. A FutureHouse Vimeo demonstration is linked from Robin’s desk. Additional video labels describe their role; upload dates are omitted where unconfirmed. Code links are not a blanket claim that all models or artifacts have unrestricted open-source licenses.
 
 Run `node tools/check-resources.cjs` to check coverage, valid resource types, URLs and story/video mappings.

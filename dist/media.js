@@ -49,7 +49,7 @@ function bindMedia(root=document) {
   });
 }
 function initMedia() {
-  $('screening-cards').innerHTML=['riemann-lean', 'alphafold2', 'weathernext3'].map((id,i)=>`<article class="screening-card ${i===0?'screening-feature':''}">${videoPoster(id,true)}<div class="screening-copy"><span>${String(i+1).padStart(2,'0')} / ${esc(byId.get(id).field)}</span><p>${esc(DISCOVERY_MEDIA[id].caption)}</p><button data-media-discovery="${id}">Explore this milestone →</button></div></article>`).join('');
+  $('screening-cards').innerHTML=['axiom-collatz', 'rsna-lung-nodules', 'claude-lattice-papers'].map((id,i)=>`<article class="screening-card ${i===0?'screening-feature':''}">${videoPoster(id,true)}<div class="screening-copy"><span>${String(i+1).padStart(2,'0')} / ${esc(byId.get(id).field)}</span><p>${esc(DISCOVERY_MEDIA[id].caption)}</p><button data-media-discovery="${id}">Explore this milestone →</button></div></article>`).join('');
   document.querySelectorAll('[data-media-discovery]').forEach(button=>button.onclick=()=>{
     stop();field='All fields';verification='all';query='';year=lastYear;recentOnly=false;mediaOnly=false;tourIndex=-1;
     $('search').value='';$('year').value=year;$('recent').setAttribute('aria-pressed','false');

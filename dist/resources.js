@@ -1042,6 +1042,42 @@ const DISCOVERY_RESOURCES = {
 
 // Curated videos for the discovery detail panels. Labels describe their context; upload dates are omitted when unconfirmed.
 const RESOURCE_VIDEOS = {
+  "axiom-collatz": {
+    "videoId": "094y1Z2wpJg",
+    "title": "The Simplest Math Problem No One Can Solve",
+    "publisher": "Veritasium",
+    "date": "2021-07-30",
+    "type": "Animated explainer",
+    "caption": "Follow odd and even numbers as their paths branch, climb and return to 1.",
+    "note": "This film introduces the puzzle. The linked Axiom paper gives the newer bound on how many paths reach 1."
+  },
+  "axiom-erh": {
+    "videoId": "PjGlt3y-Nco",
+    "title": "How did they crack the Riemann Hypothesis?",
+    "publisher": "Numberphile",
+    "date": "2026-11-23",
+    "type": "Earlier proof explained",
+    "caption": "Explore the Riemann proof that Axiom’s extension builds on.",
+    "note": "Recorded before the November 29 extension. The research desk links the newer theorem and its three assumptions."
+  },
+  "claude-lattice-papers": {
+    "videoId": "QOO4Nmb6R20",
+    "title": "How Close Is Artificial Intelligence to Breaking Encryption?",
+    "publisher": "Rehber Matematik",
+    "date": "2026-12-02",
+    "type": "Release explainer",
+    "caption": "Jump to 3:23 for the lattice problem, then 3:55 for what Claude found.",
+    "note": "Independent coverage of Anthropic’s November 30 papers. The research desk links the formal results."
+  },
+  "rsna-lung-nodules": {
+    "videoId": "u2uToxTQk78",
+    "title": "Lung Nodules (basics for patients)",
+    "publisher": "Thoracic Radiology",
+    "date": "2021-05-11",
+    "type": "Imaging explainer",
+    "caption": "At 1:41, compare CT with a chest X-ray. At 4:45, see how a radiologist describes a nodule’s shape.",
+    "note": "This patient explainer illustrates what the Ohio trial’s readers were looking for. The research desk links the trial report."
+  },
   "alphagenome-atlas": {
     "videoId": "U0aToL5C-bQ",
     "title": "AlphaGenome Atlas: Understanding the human genome",
