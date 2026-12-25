@@ -1,0 +1,21 @@
+name: Validate discovery explorer
+on:
+  pull_request:
+    paths:
+      - 'dist/**'
+      - 'tools/**'
+      - '.github/workflows/cadence-review.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/check-cadence.cjs && node tools/check-resources.cjs
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/check-cadence-browser.cjs

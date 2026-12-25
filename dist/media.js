@@ -1,6 +1,7 @@
 // Curated media accompanies existing milestones; it does not add discovery counts.
 // Watch-page titles, publishers and dates checked November 10, 2026.
 const DISCOVERY_MEDIA = {
+  'riemann-lean': {videoId:'-cc1C_UGvjU',title:'How did AI go from high school math to $1 million problems?',publisher:'Science Magazine',date:'2026-12-17',type:'Science · Breakthrough of the Year',caption:'Science named AI’s transformation of mathematics its 2026 Breakthrough of the Year. The film explores the year’s proofs and what they mean for working mathematicians.',note:'Editorial recognition and commentary, not a separate scientific result or proof verification.'},
   alphafold2: { videoId: 'gg7WjuFs8F4', title: 'AlphaFold: The making of a scientific breakthrough', publisher: 'Google DeepMind', date: '2020-11-30', type: 'Official research film', caption: 'Meet the people behind the protein-structure prediction breakthrough.', note: 'A film about the research, not experimental evidence for every predicted structure.' },
   'weathernext3': { videoId: 'O_EWbnkjXdk', title: 'How AI is transforming weather prediction', publisher: 'Google DeepMind', date: '2026-09-09', type: 'Researcher conversation', caption: 'Hannah Fry and Peter Battaglia explore forecasting, uncertainty and WeatherNext 3.', note: 'A discussion of forecasting research; individual predictions still carry uncertainty.' },
   'fusion-control': { videoId: 'GD8EdXuU9Ms', title: 'Can AI solve nuclear fusion?', publisher: 'Lex Clips · Demis Hassabis interview', date: '2022-07-03', type: 'First-person interview', caption: 'How reinforcement learning helped researchers control the shape of plasma.', note: 'Plasma control is one part of fusion research, not a demonstration of commercial fusion power.' }
@@ -8,7 +9,8 @@ const DISCOVERY_MEDIA = {
 const DISCOVERY_MEDIA_LINKS = {
   'fable-mythos-52-science': {title:'See the electronic prototypes', publisher:'Anthropic · official demonstration and write-up', url:'https://www.anthropic.com/research/claude-electronics-design', note:'Human engineers assembled and tested the devices. These remain prototypes.'}
 };
-Object.assign(DISCOVERY_MEDIA, RESOURCE_VIDEOS);
+const scienceFeature = DISCOVERY_MEDIA["riemann-lean"];
+Object.assign(DISCOVERY_MEDIA, RESOURCE_VIDEOS, {"riemann-lean":scienceFeature});
 const mediaURL = m => `https://www.youtube.com/watch?v=${m.videoId}`;
 function videoPoster(id, cinema = false) {
   const m=DISCOVERY_MEDIA[id];if(!m)return '';
@@ -49,7 +51,7 @@ function bindMedia(root=document) {
   });
 }
 function initMedia() {
-  $('screening-cards').innerHTML=['axiom-collatz', 'rsna-lung-nodules', 'claude-lattice-papers'].map((id,i)=>`<article class="screening-card ${i===0?'screening-feature':''}">${videoPoster(id,true)}<div class="screening-copy"><span>${String(i+1).padStart(2,'0')} / ${esc(byId.get(id).field)}</span><p>${esc(DISCOVERY_MEDIA[id].caption)}</p><button data-media-discovery="${id}">Explore this milestone →</button></div></article>`).join('');
+  $('screening-cards').innerHTML=['riemann-lean', 'rsna-lung-nodules', 'claude-lattice-papers'].map((id,i)=>`<article class="screening-card ${i===0?'screening-feature':''}">${videoPoster(id,true)}<div class="screening-copy"><span>${String(i+1).padStart(2,'0')} / ${esc(byId.get(id).field)}</span><p>${esc(DISCOVERY_MEDIA[id].caption)}</p><button data-media-discovery="${id}">Explore this milestone →</button></div></article>`).join('');
   document.querySelectorAll('[data-media-discovery]').forEach(button=>button.onclick=()=>{
     stop();field='All fields';verification='all';query='';year=lastYear;recentOnly=false;mediaOnly=false;tourIndex=-1;
     $('search').value='';$('year').value=year;$('recent').setAttribute('aria-pressed','false');

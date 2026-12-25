@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="scaling.css">
 <link rel="stylesheet" href="outcomes.css">
+<link rel="stylesheet" href="compression.css">
 </head>
 <body>
 <header><a class="brand" href="#"><span class="brandmark">✳</span> INTELLIGENCE EXPLOSION <span class="edition">AN EXPLORER BY TOM HARWOOD</span></a><button id="about">About the collection ↗</button></header>
@@ -48,16 +49,23 @@
 </section>
 <section id="explorer" class="workspace" aria-label="Discovery explorer">
   <div class="toolbar">
-    <div class="tabs"><button class="active" id="graph-tab" aria-pressed="true">↗ &nbsp; Growth graph</button><button id="tree-tab" aria-pressed="false">✧ &nbsp; Discovery network</button><button id="list-tab" aria-pressed="false">☷ &nbsp; Reading view</button></div>
+    <div class="tabs"><button class="active" id="graph-tab" aria-pressed="true">↗ &nbsp; Growth graph</button><button id="compression-tab" aria-pressed="false">◉ &nbsp; Temporal compression</button><button id="tree-tab" aria-pressed="false">✧ &nbsp; Discovery network</button><button id="list-tab" aria-pressed="false">☷ &nbsp; Reading view</button></div>
     <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Find a discovery…" aria-label="Search discoveries"></label>
   </div>
   <div class="filters" id="filters"></div>
   <div class="verification-controls"><p class="verification-legend">● Verified &nbsp; ◉ Provisional &nbsp; ○ Claimed</p><div class="filters" role="group" aria-label="Verification state"><button data-verification="all" aria-pressed="true">All</button><button data-verification="verified" aria-pressed="false">Verified</button><button data-verification="provisional" aria-pressed="false">Provisional</button><button data-verification="claimed" aria-pressed="false">Claimed</button></div></div>
   <div class="rangebar"><button id="recent" aria-pressed="false">Last 30 days</button><span id="coverage"></span><button id="media-filter" aria-pressed="false">▶ With video</button></div>
+  <section id="discovery-metrics" aria-label="Collection metrics">
+    <div class="metric-heading"><h2>Discovery cadence</h2><span id="metric-cutoff"></span></div>
+    <div id="metric-grid"></div>
+    <div class="metric-extra"><div id="metric-fields"></div><div id="metric-evidence"></div></div>
+    <p class="metric-note">Counts and intervals reflect the curated collection, not a measured global rate of science. Metrics above cover the full collection, regardless of explorer filters.</p>
+  </section>
   <div class="explorer">
     <div class="visual">
   <div class="timeline">
     <button id="play" aria-label="Play timeline">▶ Play</button>
+    <label id="graph-speed-label">Playback <select id="graph-speed" aria-label="Timeline playback duration"><option value="9000">Fast (9s)</option><option value="20000" selected>Normal (20s)</option><option value="40000">Slow (40s)</option></select></label>
     <div class="time-track">
       <div class="time-label"><span>WATCH THE COLLECTION GROW</span><strong id="year-label">2026</strong></div>
       <input id="year" aria-label="Show discoveries through year" type="range" min="2020" max="2026" value="2026">
@@ -70,10 +78,28 @@
         <label class="axis-control">Time axis <select id="axis"><option value="linear">2020–2026 (linear)</option><option value="log">Deep time (log)</option></select></label>
         <div id="time-dive" hidden><label for="dive">Time dive · <output id="dive-label">1440 → now</output></label><input id="dive" type="range" min="0" max="100" value="0" step="0.1" aria-label="Time dive from 1440 to 2020; higher values zoom in"><small>Scroll or pinch over the graph, use + / −, or drag the slider.</small></div>
         <svg id="graph" tabindex="0" viewBox="0 0 1000 560" role="group" aria-label="Cumulative curated milestones over calendar time"></svg>
+        <button id="compression-jump" class="compression-jump">Zoom into the spacing →</button>
         <p class="graph-caption">Linear axes · one point per entry · gold arcs show documented “builds on” links. <a href="#howto">How to read this ↓</a></p>
         <section id="gaps" hidden aria-label="Historical intervals"></section>
         <details><summary>See the plotted values</summary><div id="graph-table"></div></details>
       </div>
+      <section id="compression-wrap" hidden aria-labelledby="compression-title">
+        <div class="compression-heading"><div><p class="eyebrow">TEMPORAL COMPRESSION</p><h2 id="compression-title">Feel the cadence.</h2><p>Each pulse marks a dated entry. Real calendar spacing, no invented events.</p></div>
+          <label>Window <select id="pulse-window"><option value="all">All years</option><option value="365">Last 365 days</option><option value="90">Last 90 days</option><option value="30">Last 30 days</option></select></label></div>
+        <div id="pulse-compare"></div>
+        <p class="metric-note">Equal 90-day windows of entries matching the current filters, ending at the selected year or editorial cutoff.</p>
+        <div class="pulse-display">
+          <div class="pulse-readout"><div><span>PLAYBACK DATE</span><strong id="pulse-date"></strong></div><div><span>ENTRIES REACHED</span><strong id="pulse-count"></strong></div></div>
+          <svg id="pulse-plot" viewBox="0 0 800 230" role="group" aria-label="Calendar-spaced discovery pulses"></svg>
+          <div class="pulse-legend" id="pulse-legend"></div>
+          <label class="pulse-scrub">Scrub through time <input id="pulse-scrub" type="range" min="0" max="1000" value="1000" aria-label="Scrub discovery playback"></label>
+          <div class="pulse-controls"><button id="pulse-play" aria-label="Play discovery pulse">▶ Play pulse</button><button id="pulse-restart">↺ Restart</button><label>Speed <select id="pulse-speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label><button id="pulse-sound" aria-pressed="false">♪ Sound off</button></div>
+          <p class="metric-note">Sound is optional data sonification: each dated entry triggers a short tone. Simultaneous events share a beat. At 1×, the selected calendar span passes in 24 seconds.</p>
+        </div>
+        <div class="gap-heading"><h3>Days between entries</h3><span id="gap-summary"></span></div>
+        <p class="metric-note">Most recent 18 consecutive gaps in the chosen window. Zero means two entries share a publication date; click a row to read the later entry.</p>
+        <div id="pulse-gaps"></div>
+      </section>
       <div id="tree-wrap" hidden>
         <div class="network-heading"><div><span class="eyebrow">IDEAS BECOME INPUTS</span><h2>A constellation of discovery.</h2></div><button id="linked-only" aria-pressed="false">Connected only</button></div>
         <p class="network-legend"><span class="connection-key"></span> Documented dependency → <span id="network-count"></span></p>
@@ -96,7 +122,7 @@
     <p><span>02 / WHY RECENT MONTHS LOOK DENSER</span> Recent announcements are easier to find and still fresh, and older periods have been backfilled by hand. The hero comparison counts entries in two equal 90-day windows ending at the editorial cutoff. More entries can mean more work, more announcements, more attention, or our own selection. It does not prove faster science.</p>
     <p><span>03 / WHAT “BUILDS ON” MEANS</span> A link appears only where the source documents the dependency, for example a model trained on, or using, an earlier system’s outputs. Missing links do not mean independence. Nodes cluster by field; proximity is not evidence of a relationship. Network arrows show only documented dependencies.</p>
     <p><span>05 / DEEP TIME AND SELECTION</span> Deep time uses a reversed logarithmic scale of years before the editorial cutoff; recent years occupy more space. Time dive narrows the window from 1440 to 2020. Historical markers are hand-picked context, not milestones. Comparing their gaps with recent entries illustrates selection bias: neither list is complete or consistently sampled, and shorter gaps do not establish acceleration.</p>
-    <p><span>04 / FOLLOW THE EVIDENCE</span> Each entry links to a primary source and states its limits. Prediction, laboratory evidence, benchmarks and mathematical verification are different kinds of progress. The collection is curated by hand. Automatic updates are not enabled.</p>
+    <p><span>04 / FOLLOW THE EVIDENCE</span> Each entry links to a primary source and states its limits. Prediction, laboratory evidence, benchmarks and mathematical verification are different kinds of progress. The collection is curated by hand. A weekly research watch proposes additions; publication remains subject to editorial review.</p>
   </div>
 </details>
 <section id="outcomes" class="outcomes" aria-labelledby="outcomes-title">
@@ -203,6 +229,24 @@
               <a href="https://arxiv.org/abs/2610.22319" target="_blank" rel="noopener noreferrer">Read the abstract ↗</a>
               <small class="measured-date">Paper: Oct 15, 2026 · checked Oct 19, 2026</small>
             </article>
+            <article class="capability-signal">
+              <span class="measured-label">ANTHROPIC · AGENT TEAM SCALING</span>
+              <h3>More agents, less time on a task</h3>
+              <p class="measured-number">10 → 100 agents <small>matched predicted antibody-design quality in about half the time</small></p>
+              <p>Anthropic’s December 15 internal report measured how teams of agents approach research tasks. It also reports about 43,000 concurrently running agents on its main internal platform in October.</p>
+              <p class="measured-limit">Internal company experiments and predicted quality, not clinical validation, independent measurements of scientific output, or proof of autonomous recursive self-improvement.</p>
+              <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener noreferrer">Read the report ↗</a>
+              <small class="measured-date">Dec 15, 2026 · checked Dec 25, 2026</small>
+            </article>
+            <article class="capability-signal">
+              <span class="measured-label">ANTHROPIC · AI R&amp;D</span>
+              <h3>AI helps build its successors</h3>
+              <p class="measured-number">~6× <small>as many training runs by core teams as in 2025</small></p>
+              <p>Anthropic reported that in October about 75% of analysis and building tasks operated at its high-level human-directed automation threshold or above, vs 14% of deciding tasks.</p>
+              <p class="measured-limit">Self-reported measures from one lab. Humans still direct and review research; training runs are not discoveries or a measure of model-quality improvement.</p>
+              <a href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener noreferrer">Read the research methodology ↗</a>
+              <small class="measured-date">December 2026 · checked Dec 25, 2026</small>
+            </article>
           </div>
         </section>
 
@@ -222,6 +266,6 @@
 <dialog id="research-desk" aria-labelledby="research-title"><div class="research-top"><p class="eyebrow">THE RESEARCH DESK</p><button id="research-close" aria-label="Close research desk">Close ×</button></div><p id="research-meta"></p><h2 id="research-title" tabindex="-1"></h2><p id="research-summary"></p><div id="research-evidence"></div><div id="research-links"></div><section id="research-lineage" aria-label="Documented research connections"></section><p id="research-note"></p><p class="research-checked">Collection updated · November 22, 2026 · External links open in a new tab</p></dialog>
 <script src="outcomes.js"></script>
 <script src="scaling.js"></script>
-<script src="resources.js"></script><script src="research.js"></script><script src="media.js"></script><script src="data.js"></script><script src="graph.js"></script><script src="app.js"></script>
+<script src="resources.js"></script><script src="research.js"></script><script src="media.js"></script><script src="data.js"></script><script src="graph.js"></script><script src="compression.js"></script><script src="app.js"></script>
 </body>
 </html>

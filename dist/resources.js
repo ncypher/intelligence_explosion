@@ -1,5 +1,117 @@
-// Supplemental links last updated December 3, 2026. Destinations were found in primary sources; some publishers restrict access.
+// Supplemental links last updated December 25, 2026. Destinations were found in primary sources; some publishers restrict access.
 const DISCOVERY_RESOURCES = {
+"openai-exotic-spheres": {
+  "resources": [
+    {
+      "type": "Research",
+      "title": "Consult the release and revisions",
+      "url": "https://github.com/openai/math",
+      "note": "The repository links manuscripts and their scope; a public paper is not acceptance."
+    }
+  ]
+},
+"rfdpoly-rna-design": {
+  "resources": [
+    {
+      "type": "Paper",
+      "title": "Companion sequence-design study",
+      "url": "https://doi.org/10.1038/s41592-026-03313-5",
+      "note": "NA-MPNN methods and tests."
+    },
+    {
+      "type": "Research",
+      "title": "Institute for Protein Design announcement",
+      "url": "https://www.ipd.uw.edu/2026/12/researchers-leverage-ai-protein-design-to-create-novel-rna-structures/",
+      "note": "Summary of the experimental work."
+    }
+  ]
+},
+"cryoanalysisbench": {
+  "resources": [
+    {
+      "type": "Paper",
+      "title": "CryoAnalysisBench methods and results",
+      "url": "https://cdn.openai.com/pdf/cryoanalysisbench.pdf",
+      "note": "Task design, comparisons and failure cases."
+    }
+  ]
+},
+"openai-transcendence-dec": {
+  "resources": [
+    {
+      "type": "Research",
+      "title": "Independent Schanuel verification log",
+      "url": "https://math.mit.edu/~drew/schanuel/",
+      "note": "Andrew Sutherland reports checks for the formal statements and their scope."
+    },
+    {
+      "type": "Paper",
+      "title": "The p-adic Schanuel paper",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/README.md",
+      "note": "Companion preprint in the release."
+    }
+  ]
+},
+"openai-beal-dec": {
+  "resources": [
+    {
+      "type": "Research",
+      "title": "Independent verification by Andrew Sutherland",
+      "url": "https://math.mit.edu/~drew/beal/",
+      "note": "All formal challenge checks passed as of December 15, with scope explicitly stated."
+    }
+  ]
+},
+"cornell-superconductor": {
+  "resources": [
+    {
+      "type": "Research",
+      "title": "Cornell research report",
+      "url": "https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "note": "Prediction, experimental result and candidate screening."
+    }
+  ]
+},
+"claude-conjectures": {
+  "resources": [
+    {
+      "type": "Background",
+      "title": "Inside Anthropic: biology team update",
+      "url": "https://www.anthropic.com/podcast/the-latest-from-our-biology-team",
+      "note": "Researchers discuss how they distinguish candidate hypotheses from discoveries."
+    }
+  ]
+},
+"gemini-cogentic": {
+  "resources": [],
+  "coverageNote": "Primary announcement links the paper, project website and individual results."
+},
+"openai-bsd-dec": {
+  "resources": [
+    {
+      "type": "Research",
+      "title": "Independent Lean checks repeated December 24",
+      "url": "https://math.mit.edu/~drew/openai-bsd/",
+      "note": "Andrew Sutherland reports checks, machine isolation and the exact formal scope."
+    },
+    {
+      "type": "Background",
+      "title": "Quanta on the proposed result",
+      "url": "https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/",
+      "note": "Context and mathematicians’ initial reaction."
+    }
+  ]
+},
+"protein-mineral-scaffolds": {
+  "resources": [
+    {
+      "type": "Background",
+      "title": "Reporting on both research teams",
+      "url": "https://www.geekwire.com/2026/nobel-winning-uw-lab-designs-proteins-that-could-help-repair-bones-and-make-computer-chips/",
+      "note": "Independent reporting on the AI design and experiments."
+    }
+  ]
+},
   "rsna-lung-nodules": {
     "resources": [
       {
@@ -978,6 +1090,8 @@ const DISCOVERY_RESOURCES = {
   },
   "riemann-lean": {
     "resources": [
+      {"type":"Video","title":"Has AI Solved Math’s Pinnacle Problem?","url":"https://www.youtube.com/watch?v=GXTC-G_oOtQ","note":"World Science Festival · Brian Greene, November 20 announcement coverage."},
+      {"type":"Background","title":"Science's 2026 Breakthrough of the Year editorial","url":"https://doi.org/10.1126/science.aeo8932","note":"December 17 editorial recognition of AI's impact on mathematics; not a separate discovery."},
       {
         "type": "Research",
         "title": "Read the independent verification",

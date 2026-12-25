@@ -10,7 +10,7 @@ const firstYear = +data[0].date.slice(0, 4), lastYear = +CUTOFF.slice(0, 4);
 const fmtDate = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 let verification = 'all', mediaOnly = false;
 const verificationLabel = d => d.verification[0].toUpperCase() + d.verification.slice(1);
-const verificationBadge = d => '<span class="badge verification-badge">' + verificationLabel(d) + '</span>';
+const verificationBadge = d => '<span class="badge verification-badge">' + verificationLabel(d) + '</span>' + evidenceStageBadge(d);
 const evidenceDot = (d,x,y,r,cls) => '<circle class="'+cls+' evidence '+d.verification+'" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(d.verification === 'claimed' ? '#091518' : colors[d.field])+'" stroke="'+colors[d.field]+'"/>' + (d.verification === 'provisional' ? '<circle class="verification-ring" cx="'+x+'" cy="'+y+'" r="'+(r+3)+'" fill="none" stroke="'+colors[d.field]+'" stroke-width=".8"/>' : '');
 const visible = () => data.filter(d => (!mediaOnly || !!DISCOVERY_MEDIA[d.id]) && (verification === 'all' || d.verification === verification) && +d.date.slice(0, 4) <= year && (!recentOnly || (d.date >= recentStart && d.date <= CUTOFF)) && (field === 'All fields' || d.field === field) && `${d.title} ${d.summary} ${d.field} ${d.aiRole}`.toLowerCase().includes(query));
 
@@ -108,7 +108,7 @@ function choose(id) {
   const lineage = up.length || down.length
     ? (up.length ? `<h3>BUILDS ON</h3><div class="chips">${chips(up)}</div>` : '') + (down.length ? `<h3>LED TO</h3><div class="chips">${chips(down)}</div>` : '')
     : '<h3>LINEAGE</h3><p class="quiet">No documented dependency in this collection yet.</p>';
-  $('detail').innerHTML = `<div class="meta"><span class="dot" style="--color:${colors[d.field]}"></span>${esc(d.field.toUpperCase())} &nbsp; / &nbsp; ${d.date.slice(0, 4)}</div><h2>${esc(d.title)}</h2>${researchButton(d)}${mediaPanel(d)}<span class="badge">${esc(d.status)}</span> ${verificationBadge(d)}${d.verifiedNote ? `<p class="quiet">Evidence note: ${esc(d.verifiedNote)}</p>` : ''}<p>${esc(d.summary)}</p><h3>WHAT DID AI CONTRIBUTE?</h3><p>${esc(d.aiRole)}</p><h3>WHY IT MATTERS</h3><p>${esc(d.impact)}</p><h3>THE LIMITS</h3><p>${esc(d.limit)}</p>${lineage}<a class="source" target="_blank" rel="noopener noreferrer" href="${esc(d.url)}">Read the primary source ↗<small>${esc(d.source)} · ${d.date}</small></a><div class="detail-count">${tourIndex >= 0 ? `GUIDED JOURNEY · ${tourIndex + 1} / 5 &nbsp; <button id="next">${tourIndex === 4 ? 'Finish' : 'Next →'}</button>` : 'ONE DISCOVERY. MANY POSSIBLE NEXT STEPS.'}</div>`;
+  $('detail').innerHTML = `<div class="meta"><span class="dot" style="--color:${colors[d.field]}"></span>${esc(d.field.toUpperCase())} &nbsp; / &nbsp; ${esc(fmtDate(d.date))}</div><h2>${esc(d.title)}</h2>${researchButton(d)}${mediaPanel(d)}<span class="badge">${esc(d.status)}</span> ${verificationBadge(d)}${d.verifiedNote ? `<p class="quiet">Evidence note: ${esc(d.verifiedNote)}</p>` : ''}<p>${esc(d.summary)}</p><h3>WHAT DID AI CONTRIBUTE?</h3><p>${esc(d.aiRole)}</p><h3>WHY IT MATTERS</h3><p>${esc(d.impact)}</p><h3>THE LIMITS</h3><p>${esc(d.limit)}</p>${lineage}<a class="source" target="_blank" rel="noopener noreferrer" href="${esc(d.url)}">Read the primary source ↗<small>${esc(d.source)} · ${d.date}</small></a><div class="detail-count">${tourIndex >= 0 ? `GUIDED JOURNEY · ${tourIndex + 1} / 5 &nbsp; <button id="next">${tourIndex === 4 ? 'Finish' : 'Next →'}</button>` : 'ONE DISCOVERY. MANY POSSIBLE NEXT STEPS.'}</div>`;
   bindMedia($('detail'));
   bindResearch($('detail'));
   if ($('next')) $('next').onclick = nextTour;
@@ -117,6 +117,7 @@ function choose(id) {
   treeTip(id);
   highlightNetwork(id);
   drawLineage(id);
+  highlightPulse(id);
 }
 
 function render() {
@@ -128,8 +129,11 @@ function render() {
   $('year-label').textContent = year;
   $('coverage').textContent = recentOnly ? `${fmtDate(recentStart).replace(/, \d{4}$/, '')}–${fmtDate(CUTOFF)} · filtered collection` : `Through ${fmtDate(CUTOFF)} · publication dates`;
   $('shown').textContent = `${items.length} of ${data.length} milestones · through ${year}`;
-  $('hint').textContent = view === 'tree' ? 'SELECT A NODE TO ILLUMINATE ITS LINEAGE' : 'SELECT A POINT TO TRACE WHAT IT BUILDS ON';
+  $('hint').textContent = view === 'tree' ? 'SELECT A NODE TO ILLUMINATE ITS LINEAGE' : view === 'compression' ? 'SELECT A PULSE OR GAP TO READ THE MILESTONE' : 'SELECT A POINT TO TRACE WHAT IT BUILDS ON';
   $('graph-wrap').hidden = view !== 'graph' || !items.length;
+  $('graph-speed-label').hidden = view !== 'graph';
+  $('compression-wrap').hidden = view !== 'compression' || !items.length;
+  if (view === 'compression') renderCompression(items);
   drawGraph(items);
   $('tree-wrap').hidden = view !== 'tree' || !items.length;
   $('list').hidden = view !== 'list' || !items.length;
@@ -144,16 +148,18 @@ function render() {
 
 // Playback. Graph view (with motion allowed): the curve grows continuously through calendar time.
 // Other views, or reduced motion: step through years as before.
-const PLAY_MS = 9000, playStart = Date.parse(`${firstYear}-01-01`);
+const playStart = Date.parse(`${firstYear}-01-01`);
 function stop() {
   clearInterval(timer); cancelAnimationFrame(raf); timer = raf = null;
+  pausePulse();
   $('play').textContent = '▶ Play'; $('play').setAttribute('aria-label', 'Play timeline');
 }
 function playing() { $('play').textContent = 'Ⅱ Pause'; $('play').setAttribute('aria-label', 'Pause timeline') }
-function playGraph(from) {
-  const t0 = performance.now() - (from - playStart) / (cutoffMs - playStart) * PLAY_MS;
+function playGraph(from, start) {
+  const duration = Number($('graph-speed').value);
+  const t0 = performance.now() - (from - start) / Math.max(dayMs, cutoffMs - start) * duration;
   const frame = now => {
-    const k = Math.min(1, (now - t0) / PLAY_MS), t = playStart + k * (cutoffMs - playStart);
+    const k = Math.min(1, (now - t0) / duration), t = start + k * (cutoffMs - start);
     const shown = setGraphCursor(t), y = new Date(t).getUTCFullYear();
     if (y !== year) { year = y; $('year').value = y; $('year-label').textContent = y }
     $('shown').textContent = `${shown} of ${data.length} milestones · through ${new Date(t).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}`;
@@ -164,13 +170,15 @@ function playGraph(from) {
   raf = requestAnimationFrame(frame);
 }
 $('play').onclick = () => {
+  if (view === 'compression') { togglePulse(); return; }
   if (timer || raf) { stop(); return }
-  recentOnly = false; $('recent').setAttribute('aria-pressed', 'false'); tourIndex = -1;
+  tourIndex = -1;
   playing();
   if (view === 'graph' && !reducedMotion()) {
-    const resume = pausedAt != null && pausedAt < cutoffMs ? pausedAt : null;
-    if (resume == null) { year = lastYear; render(); setGraphCursor(playStart) }
-    playGraph(resume ?? playStart);
+    const start = recentOnly ? Date.parse(recentStart) : playStart;
+    const resume = pausedAt != null && pausedAt >= start && pausedAt < cutoffMs ? pausedAt : null;
+    if (resume == null) { year = lastYear; render(); setGraphCursor(start) }
+    playGraph(resume ?? start, start);
     return;
   }
   if (year === lastYear) year = firstYear - 1;
@@ -179,9 +187,12 @@ $('play').onclick = () => {
   if (year < lastYear) timer = setInterval(tick, 1800);
 };
 
+$('graph-speed').onchange = () => stop();
+$('compression-jump').onclick = () => { $('pulse-window').value = recentOnly?'30':'90'; $('compression-tab').click(); };
+$('year').min = firstYear; $('year').max = lastYear; $('year').value=lastYear;
 $('year').oninput = e => { stop(); year = +e.target.value; tourIndex = -1; render() };
 $('search').oninput = e => { stop(); query = e.target.value.trim().toLowerCase(); tourIndex = -1; render() };
-for (const v of ['graph', 'tree', 'list']) $(v + '-tab').onclick = () => { stop(); view = v; for (const t of ['graph', 'tree', 'list']) { $(t + '-tab').classList.toggle('active', v === t); $(t + '-tab').setAttribute('aria-pressed', v === t) } render() };
+for (const v of ['graph', 'compression', 'tree', 'list']) $(v + '-tab').onclick = () => { stop(); view = v; for (const t of ['graph', 'compression', 'tree', 'list']) { $(t + '-tab').classList.toggle('active', v === t); $(t + '-tab').setAttribute('aria-pressed', v === t) } render() };
 $('media-filter').onclick = () => { stop(); mediaOnly = !mediaOnly; render(); };
 $('linked-only').onclick = () => { linkedOnly = !linkedOnly; $('linked-only').setAttribute('aria-pressed', linkedOnly); draw(visible()); };
 $('surprise').onclick = () => { const a = visible(); if (a.length) { tourIndex = -1; choose(a[Math.floor(Math.random() * a.length)].id) } };
@@ -201,6 +212,7 @@ $('graph').onkeydown = e => { if (deepTime && ['+', '=', '-'].includes(e.key)) {
 $('about').onclick = () => $('info').showModal();
 $('close').onclick = () => $('info').close();
 $('info').onclick = e => { if (e.target === $('info')) $('info').close() };
+initCompression();
 render();
 initMedia();
 initResearch();
