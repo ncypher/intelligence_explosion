@@ -19,10 +19,16 @@ No build or dependencies required. Serve `dist/` with any static server, for exa
 - Play/Pause and timeline controls directly above the visualization; supporting research cards below the explorer
 - Search, five scientific field filters, and a 2020–2026 timeline with playback
 - Reading view, five-stop guided tour, and random discovery
-- 78 curated entries with primary sources, evidence status, AI contribution and limitations
+- 88 curated entries with primary sources, evidence status, AI contribution and limitations
 - Responsive layout and reduced-motion support
 
 A collapsible “How to read this” note under the explorer explains what the curve can and cannot show. Dates reflect the linked publication or announcement. Network clusters classify topics; proximity does not assert a relationship. Only documented buildsOn links create edges. Collection growth is not a scientific acceleration metric. This is a starter collection, not comprehensive current news coverage.
+
+## Temporal compression
+
+Select **Temporal compression** or **Zoom into the spacing** from the growth graph. The actual calendar dates are plotted at constant speed across all years, 365, 90, or 30 days (respecting the active filters and year). Play/pause, restart, scrub, change playback speed, or opt into short, original data-sonification clicks. Same-day releases share their calendar position. The gap list shows the 18 latest consecutive gaps, with exact day values and a link to the later entry. Reduced-motion mode removes expanding pulse rings.
+
+The collection dashboard uses 7/30/90-day counts, median gap, and the ratio of entries in the latest 90 days relative to the corresponding 90-day window 365 days earlier. The latter is a count ratio, not a statistical measure of acceleration. Field and evidence counts use the latest 90 days. The evidence layer is separate from the legacy verification filter: announced, documented, independently checked (for the stated scope), scientifically validated, real-world use, and unclassified. Legacy labels are conservative classifications of existing evidence, not independent re-audits; ambiguous records are unclassified. Validation vs announced/documented is displayed only for those categories, not as a global success rate. The December 25 review adds ten research milestones, and Science Magazine's editorial video accompanies the Riemann entry rather than increasing the count.
 
 ## Multimedia
 
@@ -32,9 +38,11 @@ A collapsible “How to read this” note under the explorer explains what the c
 
 To add a milestone: append to DISCOVERIES, bump CUTOFF.
 
-Edit `dist/data.js`. Each entry needs a unique `id`, `title`, ISO `date`, `field`, `summary`, `aiRole`, `impact`, `limit`, `status`, `source`, HTTPS `url`, and `buildsOn` (an array of earlier entry ids, empty unless the source documents the dependency; cite it in the summary). Fields: Biology, Mathematics, Materials, Earth & climate, Physics. Update `CUTOFF` at the top of `data.js` at each editorial review; graph bounds, the Last 30 days filter and the hero windows derive from it. The current editorial cutoff is December 3, 2026.
+Edit `dist/data.js`. Each entry needs a unique `id`, `title`, ISO `date`, `field`, `summary`, `aiRole`, `impact`, `limit`, `status`, `source`, HTTPS `url`, and `buildsOn` (an array of earlier entry ids, empty unless the source documents the dependency; cite it in the summary). Fields: Biology, Mathematics, Materials, Earth & climate, Physics. Update `CUTOFF` at the top of `data.js` at each editorial review; graph bounds, the Last 30 days filter and the hero windows derive from it. The current editorial cutoff is December 25, 2026.
 
 Regenerate the share image after data changes: `npm i playwright && node tools/make-og.js` (writes `dist/og.png`, 1200×630).
+
+Run `node tools/check-cadence.cjs` and `node tools/check-resources.cjs` for data checks. `node tools/check-cadence-browser.cjs` runs a Playwright smoke test at desktop and mobile widths after Chromium is installed. The review workflow runs these on relevant pull requests.
 
 ## Hosting
 
@@ -50,7 +58,7 @@ The app is static and portable. For GitHub Pages, select GitHub Actions as the P
 
 ## Updates roadmap
 
-Automatic ingestion is not enabled. Next: a scheduled Python collector for selected primary-source feeds; deduplication by DOI/URL; candidate review queue; approval before updating data.js. Keep API keys in server-side or GitHub Actions secrets, never browser code. Track corrections and source revisions. Do not treat an LLM summary as verification.
+Automatic ingestion is not enabled. A weekly research watch is configured for review, not automatic publication. Next: a scheduled Python collector for selected primary-source feeds; deduplication by DOI/URL; candidate review queue; approval before updating data.js. Keep API keys in server-side or GitHub Actions secrets, never browser code. Track corrections and source revisions. Do not treat an LLM summary as verification.
 
 ## Verification and deep time
 
